@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0f1115">
+<title>Strangr — Random Anonymous Chat</title>
+<meta name="description" content="Chat with a random stranger instantly. No sign up, fully anonymous.">
+<link rel="icon" href="/icon.svg">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Welcome screen -->
+<section id="home" class="screen">
+  <div class="home-inner">
+    <div class="logo"><img src="/icon.svg" alt="" width="72" height="72"></div>
+    <h1>Strangr</h1>
+    <p class="tag">Talk to a random stranger. Anonymous. No sign up.</p>
+    <p class="online"><span class="dot"></span><span class="online-n">…</span> online now</p>
+    <button id="start" class="btn-primary">Start chatting</button>
+    <p class="rules">Be kind. Don't share personal info. You must be 18+.<br>Tap <b>Next</b> anytime to meet someone new.</p>
+  </div>
+</section>
+
+<!-- Chat screen -->
+<section id="chat" class="screen hidden">
+  <header class="bar">
+    <button id="back" class="icon-btn" aria-label="Leave">&#8592;</button>
+    <div class="who">
+      <div class="avatar">?</div>
+      <div>
+        <div class="name">Stranger</div>
+        <div id="status" class="status">Searching…</div>
+      </div>
+    </div>
+    <span class="online small"><span class="dot"></span><span class="online-n">…</span></span>
+  </header>
+
+  <main id="log" class="log" aria-live="polite"></main>
+
+  <footer class="composer">
+    <button id="next" class="btn-next">Next</button>
+    <label class="icon-btn" aria-label="Send photo" title="Send photo">
+      <input id="file" type="file" accept="image/*" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    </label>
+    <textarea id="input" rows="1" maxlength="1000" placeholder="Type a message…" enterkeyhint="send" disabled></textarea>
+    <button id="send" class="send" aria-label="Send" disabled>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+    </button>
+  </footer>
+</section>
+
+<script src="/app.js"></script>
+</body>
+</html>
