@@ -11,7 +11,8 @@ button { font: inherit; cursor: pointer; border: 0; }
 .screen { height: 100dvh; display: flex; flex-direction: column; max-width: 760px; margin: 0 auto; }
 
 /* Home */
-#home { justify-content: center; align-items: center; text-align: center; padding: 24px; }
+#home { text-align: center; padding: 24px; overflow-y: auto; }
+#home .home-inner { margin: auto; }
 .home-inner { max-width: 380px; }
 .logo img { border-radius: 20px; }
 h1 { margin: 12px 0 4px; font-size: 34px; letter-spacing: -.5px; }
@@ -66,3 +67,7 @@ textarea:disabled { opacity: .5; }
 /* Image viewer */
 .viewer { position: fixed; inset: 0; background: #000d; display: grid; place-items: center; z-index: 10; cursor: zoom-out; }
 .viewer img { max-width: 95vw; max-height: 95vh; border-radius: 8px; }
+
+.about { text-align: left; margin-top: 40px; color: var(--muted); font-size: 14px; }
+.about h2 { color: var(--text); font-size: 16px; margin: 18px 0 6px; }
+.about p { margin: 0; }

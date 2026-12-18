@@ -19,6 +19,15 @@ for (const f of fs.readdirSync(PUBLIC)) cache['/' + f] = fs.readFileSync(path.jo
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.end('ok'); return; }
+  // Public address, taken from the request so it works on any domain.
+  const proto = (req.headers['x-forwarded-proto'] || 'http').split(',')[0];
+  const origin = process.env.SITE_URL || `${proto}://${req.headers.host}`;
+  if (url === '/robots.txt') { res.writeHead(200, { 'Content-Type': 'text/plain' }); res.end(`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`); return; }
+  if (url === '/sitemap.xml') { res.writeHead(200, { 'Content-Type': 'application/xml' }); res.end(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${origin}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url></urlset>`); return; }
+  if (url === '/') {
+    res.writeHead(200, { 'Content-Type': TYPES['.html'], 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+    res.end(cache['/index.html'].toString().replace(/__ORIGIN__/g, origin)); return;
+  }
   const file = url === '/' ? '/index.html' : url;
   const body = cache[file];
   if (!body) { res.writeHead(404); res.end('Not found'); return; }
